@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FarmTrace - Farm to Customer Product Tracking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🌾 FarmTrace</div>
+            <ul class="nav-menu">
+                <li><a href="#" onclick="showSection('dashboard')">Dashboard</a></li>
+                <li><a href="#" onclick="showSection('track')">Track Product</a></li>
+                <li><a href="#" onclick="showSection('products')">All Products</a></li>
+                <li><a href="#" onclick="showSection('manage')">Manage Products</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="hero">
+        <h1>🌾 FarmTrace</h1>
+        <p>Track Fresh Farm Products from Soil to Table</p>
+        <p class="tagline">Connect Farmers with Customers - Full Transparency & Traceability</p>
+    </header>
+
+    <div class="container">
+
+        <!-- DASHBOARD SECTION -->
+        <section id="dashboard" class="section active">
+            <h2>Dashboard</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3 id="totalProducts">0</h3>
+                    <p>Total Products</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="deliveredCount">0</h3>
+                    <p>Delivered</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="inTransitCount">0</h3>
+                    <p>In Transit</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="farmersCount">0</h3>
+                    <p>Active Farmers</p>
+                </div>
+            </div>
+
+            <div class="section-title">Featured Products</div>
+            <div id="featuredProducts" class="products-grid"></div>
+        </section>
+
+        <!-- TRACK PRODUCT SECTION -->
+        <section id="track" class="section">
+            <h2>Track Your Product</h2>
+            <div class="track-card">
+                <div class="form-group">
+                    <input 
+                        type="text" 
+                        id="trackingIdSearch" 
+                        placeholder="Enter Tracking ID (e.g., FT123456)" 
+                        class="form-input"
+                    >
+                    <button onclick="trackProduct()" class="btn btn-primary">Search Product</button>
+                </div>
+                <div id="trackingResult" class="tracking-result"></div>
+            </div>
+        </section>
+
+        <!-- ALL PRODUCTS SECTION -->
+        <section id="products" class="section">
+            <h2>All Products</h2>
+            <div class="filter-group">
+                <input 
+                    type="text" 
+                    id="searchProduct" 
+                    placeholder="Search by product name or farmer..." 
+                    class="form-input"
+                    oninput="displayAllProducts()"
+                >
+                <select id="statusFilter" class="form-input" onchange="displayAllProducts()">
+                    <option value="">All Status</option>
+                    <option value="Harvested">Harvested</option>
+                    <option value="Packed">Packed</option>
+                    <option value="In Transit">In Transit</option>
+                    <option value="Delivered">Delivered</option>
+                </select>
+            </div>
+            <div id="allProductsList" class="products-grid"></div>
+        </section>
+
+        <!-- MANAGE PRODUCTS SECTION -->
+        <section id="manage" class="section">
+            <h2>Manage Products</h2>
+            
+            <!-- Add New Product -->
+            <div class="card">
+                <h3>Register New Farm Product</h3>
+                <form class="form" onsubmit="addProduct(event)">
+                    <div class="form-group">
+                        <label>Farmer Name</label>
+                        <input type="text" id="farmerName" placeholder="Enter farmer name" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Farm Location</label>
+                        <input type="text" id="farmLocation" placeholder="Enter farm location" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Product Name</label>
+                        <input type="text" id="productName" placeholder="e.g., Organic Tomatoes" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Quantity (in kg)</label>
+                        <input type="number" id="productQuantity" placeholder="Enter quantity" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Price per Unit</label>
+                        <input type="number" id="productPrice" placeholder="Enter price" class="form-input" required>
+                    </div>
+                    <button type="submit" class="btn btn-success">Register Product</button>
+                </form>
+                <p id="generatedId" class="success-message"></p>
+            </div>
+
+            <!-- Update Product Status -->
+            <div class="card">
+                <h3>Update Product Status</h3>
+                <form class="form" onsubmit="addUpdate(event)">
+                    <div class="form-group">
+                        <label>Tracking ID</label>
+                        <input type="text" id="trackingIdUpdate" placeholder="Enter tracking ID" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Current Location</label>
+                        <input type="text" id="updateLocation" placeholder="e.g., Processing Center" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select id="updateStatus" class="form-input" required>
+                            <option value="">Select Status</option>
+                            <option value="Harvested">Harvested</option>
+                            <option value="Packed">Packed</option>
+                            <option value="In Transit">In Transit</option>
+                            <option value="Delivered">Delivered</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Customer Name (Optional)</label>
+                        <input type="text" id="customerName" placeholder="Recipient name" class="form-input">
+                    </div>
+                    <button type="submit" class="btn btn-success">Update Status</button>
+                </form>
+            </div>
+
+            <!-- View Managed Products -->
+            <div class="card">
+                <h3>Your Registered Products</h3>
+                <div id="managedProducts" class="products-list"></div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 FarmTrace. Connecting Farmers to Customers Transparently.</p>
+        <p>Ensuring Quality, Freshness, and Traceability in Every Delivery</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
